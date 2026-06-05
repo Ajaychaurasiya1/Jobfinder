@@ -2,9 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-
 @layer base {
+  html {
+    @apply overflow-x-hidden;
+  }
+
   body {
-    background: linear-gradient(to right, rgb(15, 23, 42), rgb(88, 28, 135), rgb(15, 23, 42));
+    @apply bg-slate-950 text-slate-100 antialiased overflow-x-hidden;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  ::selection {
+    @apply bg-violet-500/40 text-white;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80;
   }
 }
